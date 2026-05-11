@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мій шлях у вільне плавання — Гайд для майстра</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush-50:#fdf6f3;
+    --blush-100:#fbeae3;
+    --blush-200:#f6d3c7;
+    --blush-300:#eeb5a4;
+    --blush-400:#e29984;
+    --blush-500:#c97560;
+    --rose:#d96f8a;
+    --plum:#5a2a3a;
+    --ink:#2b1a20;
+    --cream:#fff9f5;
+    --gold:#b88554;
+    --shadow:0 30px 60px -20px rgba(90,42,58,0.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.65;
+    overflow-x:hidden;
+    font-weight:400;
+  }
+  /* Subtle grain texture overlay */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1000;
+    opacity:0.4;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    background:linear-gradient(135deg,#fdf6f3 0%,#fbeae3 40%,#f6d3c7 100%);
+    position:relative;
+    display:flex;
+    align-items:center;
+    padding:60px 8vw;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:'';
+    position:absolute;
+    bottom:-150px;right:-150px;
+    width:500px;height:500px;
+    background:radial-gradient(circle,rgba(217,111,138,0.25),transparent 70%);
+    border-radius:50%;
+    filter:blur(40px);
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:-100px;left:-100px;
+    width:400px;height:400px;
+    background:radial-gradient(circle,rgba(238,181,164,0.4),transparent 70%);
+    border-radius:50%;
+    filter:blur(30px);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+    width:100%;
+    position:relative;
+    z-index:2;
+  }
+  .hero-meta{
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    color:var(--blush-500);
+    margin-bottom:30px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+  }
+  .hero-meta::before{
+    content:'';
+    width:40px;height:1px;
+    background:var(--blush-500);
+  }
+  h1.hero-title{
+    font-family:'Fraunces',serif;
+    font-size:clamp(48px,7vw,96px);
+    line-height:0.95;
+    font-weight:300;
+    color:var(--plum);
+    letter-spacing:-0.02em;
+    margin-bottom:30px;
+  }
+  h1.hero-title em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--rose);
+  }
+  .hero-script{
+    font-family:'Caveat',cursive;
+    font-size:42px;
+    color:var(--gold);
+    transform:rotate(-3deg);
+    display:inline-block;
+    margin:10px 0;
+  }
+  .hero-lede{
+    font-family:'Fraunces',serif;
+    font-size:18px;
+    font-weight:400;
+    line-height:1.6;
+    color:var(--ink);
+    max-width:480px;
+    margin-bottom:40px;
+    font-style:italic;
+  }
+  .hero-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:18px 32px;
+    background:var(--plum);
+    color:var(--cream);
+    text-decoration:none;
+    font-size:13px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    font-weight:500;
+    border-radius:50px;
+    transition:all 0.3s ease;
+  }
+  .hero-cta:hover{
+    background:var(--rose);
+    transform:translateY(-2px);
+    box-shadow:0 20px 40px -15px rgba(217,111,138,0.4);
+  }
+  .hero-visual{
+    position:relative;
+    aspect-ratio:1;
+    max-width:500px;
+    margin-left:auto;
+  }
+  .visual-circle{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:linear-gradient(135deg,#f6d3c7,#eeb5a4);
+    box-shadow:0 50px 100px -30px rgba(217,111,138,0.4);
+  }
+  .visual-decor{
+    position:absolute;
+    border:1px solid var(--blush-300);
+    border-radius:50%;
+  }
+  .visual-decor.d1{
+    inset:-40px;
+    animation:rotate 60s linear infinite;
+    border-style:dashed;
+    opacity:0.5;
+  }
+  .visual-decor.d2{
+    inset:30px;
+    border-color:var(--rose);
+    opacity:0.3;
+  }
+  @keyframes rotate{to{transform:rotate(360deg)}}
+  .visual-text{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:var(--plum);
+    text-align:center;
+  }
+  .visual-text .num{
+    font-family:'Fraunces',serif;
+    font-size:120px;
+    font-weight:300;
+    line-height:1;
+    font-style:italic;
+  }
+  .visual-text .lbl{
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    margin-top:10px;
+  }
+  .floating-tag{
+    position:absolute;
+    background:var(--cream);
+    padding:14px 22px;
+    border-radius:100px;
+    box-shadow:var(--shadow);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--plum);
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .floating-tag.t1{top:10%;right:-30px;animation:float 4s ease-in-out infinite}
+  .floating-tag.t2{bottom:15%;left:-50px;animation:float 5s ease-in-out infinite reverse}
+  .floating-tag .dot{width:8px;height:8px;background:var(--rose);border-radius:50%}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+
+  /* TABLE OF CONTENTS */
+  .toc{
+    padding:120px 8vw;
+    background:var(--cream);
+    position:relative;
+  }
+  .section-label{
+    font-size:11px;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    color:var(--blush-500);
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+  }
+  .section-label::before{
+    content:'';
+    width:30px;height:1px;
+    background:var(--blush-500);
+  }
+  .section-title{
+    font-family:'Fraunces',serif;
+    font-size:clamp(36px,5vw,64px);
+    font-weight:300;
+    color:var(--plum);
+    letter-spacing:-0.02em;
+    line-height:1;
+    margin-bottom:60px;
+  }
+  .section-title em{font-style:italic;color:var(--rose)}
+  .toc-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:2px;
+    background:var(--blush-200);
+    border-radius:24px;
+    overflow:hidden;
+  }
+  .toc-item{
+    background:var(--cream);
+    padding:32px 28px;
+    text-decoration:none;
+    color:var(--ink);
+    transition:all 0.3s ease;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    position:relative;
+  }
+  .toc-item:hover{
+    background:var(--blush-100);
+  }
+  .toc-num{
+    font-family:'Fraunces',serif;
+    font-size:14px;
+    color:var(--rose);
+    font-style:italic;
+    font-weight:500;
+  }
+  .toc-name{
+    font-family:'Fraunces',serif;
+    font-size:22px;
+    color:var(--plum);
+    font-weight:400;
+    line-height:1.2;
+  }
+  .toc-arrow{
+    margin-top:auto;
+    font-size:20px;
+    color:var(--blush-400);
+    transition:transform 0.3s;
+  }
+  .toc-item:hover .toc-arrow{transform:translateX(8px);color:var(--rose)}
+
+  /* CONTENT SECTIONS */
+  .section{
+    padding:120px 8vw;
+    position:relative;
+  }
+  .section.alt{
+    background:linear-gradient(180deg,var(--cream),var(--blush-50));
+  }
+  .section.deep{
+    background:linear-gradient(180deg,var(--blush-50),var(--blush-100));
+  }
+  .section-header{
+    max-width:900px;
+    margin:0 auto 80px;
+    text-align:center;
+  }
+  .section-header .section-label{justify-content:center}
+  .section-header .section-label::before{display:none}
+  .section-header .section-label::after{
+    content:'';
+    width:30px;height:1px;
+    background:var(--blush-500);
+    margin-left:15px;
+  }
+  .section-intro{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:20px;
+    color:var(--blush-500);
+    margin-top:20px;
+    line-height:1.5;
+  }
+
+  /* CARDS */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:24px;
+    max-width:1300px;
+    margin:0 auto;
+  }
+  .card{
+    background:var(--cream);
+    padding:40px 36px;
+    border-radius:20px;
+    box-shadow:0 20px 50px -25px rgba(90,42,58,0.15);
+    border:1px solid var(--blush-100);
+    position:relative;
+    transition:all 0.4s cubic-bezier(.2,.7,.2,1);
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 30px 60px -25px rgba(217,111,138,0.3);
+    border-color:var(--blush-200);
+  }
+  .card-num{
+    font-family:'Fraunces',serif;
+    font-size:14px;
+    font-style:italic;
+    color:var(--rose);
+    margin-bottom:8px;
+    font-weight:500;
+  }
+  .card-title{
+    font-family:'Fraunces',serif;
+    font-size:24px;
+    font-weight:500;
+    color:var(--plum);
+    line-height:1.2;
+    margin-bottom:16px;
+    letter-spacing:-0.01em;
+  }
+  .card-body{
+    font-size:15px;
+    line-height:1.7;
+    color:var(--ink);
+  }
+  .card-body strong{color:var(--plum);font-weight:600}
+  .card-body em{color:var(--rose);font-style:italic}
+
+  /* COST TABLE — THE HERO PIECE */
+  .cost-section{
+    padding:120px 6vw;
+    background:linear-gradient(180deg,var(--blush-100) 0%,var(--blush-200) 100%);
+    position:relative;
+    overflow:hidden;
+  }
+  .cost-section::before{
+    content:'';
+    position:absolute;
+    top:50px;right:50px;
+    font-family:'Fraunces',serif;
+    font-size:300px;
+    color:rgba(255,255,255,0.3);
+    font-style:italic;
+    line-height:1;
+    pointer-events:none;
+  }
+  .cost-formula{
+    text-align:center;
+    margin:30px auto 60px;
+    padding:30px;
+    background:var(--cream);
+    border-radius:20px;
+    max-width:700px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .cost-formula::before{
+    content:'формула';
+    position:absolute;
+    top:-12px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--plum);
+    color:var(--cream);
+    padding:6px 16px;
+    border-radius:50px;
+    font-size:10px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+  }
+  .cost-formula .formula{
+    font-family:'Fraunces',serif;
+    font-size:32px;
+    font-style:italic;
+    color:var(--plum);
+    font-weight:400;
+  }
+  .cost-formula .formula span{color:var(--rose)}
+
+  .cost-table{
+    max-width:1200px;
+    margin:0 auto;
+    background:var(--cream);
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(90,42,58,0.25);
+  }
+  .cost-table-header{
+    display:grid;
+    grid-template-columns:60px 1.6fr 1fr 2fr 0.8fr;
+    gap:20px;
+    padding:24px 32px;
+    background:var(--plum);
+    color:var(--cream);
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  .cost-row{
+    display:grid;
+    grid-template-columns:60px 1.6fr 1fr 2fr 0.8fr;
+    gap:20px;
+    padding:28px 32px;
+    align-items:center;
+    border-bottom:1px solid var(--blush-100);
+    transition:background 0.3s;
+  }
+  .cost-row:hover{background:var(--blush-50)}
+  .cost-row:last-of-type{border-bottom:none}
+  .cost-num{
+    font-family:'Fraunces',serif;
+    font-size:24px;
+    font-style:italic;
+    color:var(--rose);
+    font-weight:400;
+  }
+  .cost-name{
+    font-family:'Fraunces',serif;
+    font-size:18px;
+    color:var(--plum);
+    font-weight:500;
+    line-height:1.3;
+  }
+  .cost-calc{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    color:var(--blush-500);
+    font-weight:500;
+    background:var(--blush-50);
+    padding:8px 12px;
+    border-radius:8px;
+    display:inline-block;
+  }
+  .cost-explain{
+    font-size:14px;
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .cost-amount{
+    font-family:'Fraunces',serif;
+    font-size:22px;
+    font-weight:500;
+    color:var(--plum);
+    text-align:right;
+  }
+  .cost-amount span{font-size:13px;color:var(--blush-400);font-weight:400;display:block;font-style:italic}
+  .cost-total{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:30px;
+    padding:36px 32px;
+    background:linear-gradient(135deg,var(--rose),var(--plum));
+    color:var(--cream);
+    align-items:center;
+  }
+  .cost-total-label{
+    font-family:'Fraunces',serif;
+    font-size:24px;
+    font-style:italic;
+    font-weight:400;
+  }
+  .cost-total-label small{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    font-style:normal;
+    opacity:0.7;
+    margin-bottom:6px;
+  }
+  .cost-total-amount{
+    font-family:'Fraunces',serif;
+    font-size:48px;
+    font-weight:300;
+    line-height:1;
+  }
+  .cost-total-amount span{
+    font-size:14px;
+    opacity:0.7;
+    display:block;
+    text-align:right;
+    margin-top:4px;
+    font-style:italic;
+  }
+  .cost-insight{
+    margin-top:40px;
+    max-width:1200px;
+    margin-left:auto;
+    margin-right:auto;
+    padding:32px 40px;
+    background:var(--cream);
+    border-radius:20px;
+    border-left:4px solid var(--rose);
+    box-shadow:var(--shadow);
+  }
+  .cost-insight-label{
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--rose);
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  .cost-insight-text{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    line-height:1.5;
+    color:var(--plum);
+    font-style:italic;
+  }
+  .cost-insight-text strong{font-style:normal;font-weight:600;color:var(--rose)}
+
+  /* DYNAMIC COST EXAMPLES */
+  .cost-scenarios{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:1200px;
+    margin:50px auto 0;
+  }
+  .scenario{
+    background:var(--cream);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    border:2px solid transparent;
+    transition:all 0.3s;
+  }
+  .scenario:hover{border-color:var(--blush-300);transform:translateY(-4px)}
+  .scenario.warning{border-color:var(--rose)}
+  .scenario .clients{
+    font-family:'Fraunces',serif;
+    font-size:48px;
+    font-style:italic;
+    color:var(--rose);
+    line-height:1;
+  }
+  .scenario .clients-label{
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--blush-500);
+    margin:8px 0 20px;
+  }
+  .scenario .arrow{font-size:24px;color:var(--blush-300);margin:10px 0}
+  .scenario .price{
+    font-family:'Fraunces',serif;
+    font-size:32px;
+    color:var(--plum);
+    font-weight:500;
+  }
+  .scenario .price-label{
+    font-size:12px;
+    color:var(--blush-400);
+    font-style:italic;
+  }
+
+  /* PROBLEM-SOLUTION */
+  .problems{
+    display:grid;
+    gap:30px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .problem{
+    display:grid;
+    grid-template-columns:60px 1fr 1fr;
+    gap:30px;
+    padding:36px;
+    background:var(--cream);
+    border-radius:20px;
+    border:1px solid var(--blush-100);
+    align-items:start;
+    box-shadow:0 15px 40px -25px rgba(90,42,58,0.15);
+    transition:all 0.3s;
+  }
+  .problem:hover{border-color:var(--blush-300)}
+  .problem-num{
+    font-family:'Fraunces',serif;
+    font-size:36px;
+    font-style:italic;
+    color:var(--rose);
+    line-height:1;
+    font-weight:300;
+  }
+  .problem-issue{
+    border-right:1px dashed var(--blush-200);
+    padding-right:30px;
+  }
+  .problem-issue h4{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    color:var(--plum);
+    font-weight:500;
+    margin-bottom:10px;
+  }
+  .problem-issue p{font-size:14px;color:var(--ink);line-height:1.6}
+  .problem-solution h5{
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--rose);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .problem-solution p{font-size:14px;color:var(--ink);line-height:1.65}
+  .problem-solution em{color:var(--plum);font-style:italic;font-weight:500}
+
+  /* QUOTE BLOCK */
+  .pullquote{
+    max-width:900px;
+    margin:60px auto;
+    padding:40px;
+    text-align:center;
+    position:relative;
+  }
+  .pullquote::before{
+    content:'"';
+    font-family:'Fraunces',serif;
+    font-size:200px;
+    color:var(--blush-200);
+    position:absolute;
+    top:-30px;left:50%;
+    transform:translateX(-50%);
+    line-height:1;
+    font-style:italic;
+  }
+  .pullquote p{
+    font-family:'Fraunces',serif;
+    font-size:28px;
+    color:var(--plum);
+    font-style:italic;
+    line-height:1.4;
+    font-weight:400;
+    position:relative;
+    z-index:1;
+  }
+  .pullquote p strong{color:var(--rose);font-weight:500}
+
+  /* TIMELINE */
+  .timeline{
+    max-width:900px;
+    margin:0 auto;
+    position:relative;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:30px;
+    top:30px;
+    bottom:30px;
+    width:1px;
+    background:linear-gradient(180deg,var(--blush-300),var(--rose),var(--blush-300));
+  }
+  .timeline-item{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:30px;
+    margin-bottom:30px;
+    position:relative;
+  }
+  .timeline-marker{
+    width:60px;height:60px;
+    border-radius:50%;
+    background:var(--cream);
+    border:2px solid var(--blush-300);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces',serif;
+    color:var(--plum);
+    font-style:italic;
+    font-size:20px;
+    font-weight:500;
+    z-index:1;
+    box-shadow:0 10px 30px -10px rgba(217,111,138,0.3);
+  }
+  .timeline-content{
+    background:var(--cream);
+    padding:24px 28px;
+    border-radius:16px;
+    border:1px solid var(--blush-100);
+  }
+  .timeline-content h4{
+    font-family:'Fraunces',serif;
+    font-size:18px;
+    color:var(--plum);
+    font-weight:500;
+    margin-bottom:6px;
+  }
+  .timeline-content p{font-size:14px;color:var(--ink);line-height:1.6}
+
+  /* SCRIPT BLOCK */
+  .script-box{
+    max-width:700px;
+    margin:30px auto;
+    padding:32px 36px;
+    background:linear-gradient(135deg,var(--blush-50),var(--cream));
+    border-radius:20px;
+    border:1px dashed var(--blush-300);
+    position:relative;
+  }
+  .script-box::before{
+    content:'скрипт';
+    position:absolute;
+    top:-12px;
+    left:30px;
+    background:var(--rose);
+    color:var(--cream);
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:10px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+  }
+  .script-box ul{list-style:none;padding:0}
+  .script-box li{
+    padding:12px 0 12px 30px;
+    position:relative;
+    font-size:15px;
+    color:var(--ink);
+    border-bottom:1px solid var(--blush-100);
+  }
+  .script-box li:last-child{border-bottom:none}
+  .script-box li::before{
+    content:'';
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--rose);
+    position:absolute;
+    left:0;top:18px;
+  }
+
+  /* FOOTER */
+  footer{
+    padding:80px 8vw 40px;
+    background:var(--plum);
+    color:var(--cream);
+    text-align:center;
+  }
+  footer .footer-script{
+    font-family:'Caveat',cursive;
+    font-size:48px;
+    color:var(--blush-200);
+    margin-bottom:20px;
+    transform:rotate(-2deg);
+    display:inline-block;
+  }
+  footer h3{
+    font-family:'Fraunces',serif;
+    font-size:32px;
+    font-weight:300;
+    margin-bottom:20px;
+  }
+  footer h3 em{color:var(--blush-200);font-style:italic}
+  footer p{
+    max-width:600px;
+    margin:0 auto;
+    opacity:0.7;
+    font-size:14px;
+    line-height:1.7;
+  }
+  footer .divider{
+    width:60px;height:1px;
+    background:var(--blush-300);
+    margin:30px auto;
+  }
+  footer .copy{
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    opacity:0.5;
+    margin-top:40px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:900px){
+    .hero{padding:80px 6vw 60px}
+    .hero-grid{grid-template-columns:1fr;gap:60px}
+    .hero-visual{max-width:340px;margin:0 auto}
+    .floating-tag.t1{right:0}
+    .floating-tag.t2{left:0}
+    .section,.toc,.cost-section{padding:80px 5vw}
+    .cost-table-header{display:none}
+    .cost-row{
+      grid-template-columns:1fr;
+      gap:10px;
+      padding:24px;
+      border-bottom:1px solid var(--blush-100);
+    }
+    .cost-num{font-size:18px}
+    .cost-amount{text-align:left;font-size:24px}
+    .cost-total{grid-template-columns:1fr;text-align:center;gap:15px}
+    .cost-total-amount span{text-align:center}
+    .cost-scenarios{grid-template-columns:1fr}
+    .problem{grid-template-columns:1fr;gap:20px}
+    .problem-issue{border-right:none;border-bottom:1px dashed var(--blush-200);padding:0 0 20px 0}
+    .pullquote p{font-size:20px}
+    .pullquote::before{font-size:140px;top:-10px}
+  }
+
+  /* ANIMATIONS ON SCROLL */
+  .reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:all 0.8s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-meta">Гайд для майстра краси</div>
+      <h1 class="hero-title">
+        Мій шлях<br>
+        у <em>вільне</em><br>
+        плавання
+      </h1>
+      <div class="hero-script">з салону — у свою справу</div>
+      <p class="hero-lede">
+        Покрокова дорожня карта для майстра, який готовий вийти з-під крила салону і збудувати власну справу — без хаосу, страху та фінансових ям.
+      </p>
+      <a href="#toc" class="hero-cta">
+        Почати читати
+        <span>→</span>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-decor d1"></div>
+      <div class="visual-decor d2"></div>
+      <div class="visual-circle"></div>
+      <div class="visual-text">
+        <div class="num">8</div>
+        <div class="lbl">розділів практики</div>
+      </div>
+      <div class="floating-tag t1"><span class="dot"></span>Прайс</div>
+      <div class="floating-tag t2"><span class="dot"></span>Стратегія</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOC -->
+<section class="toc" id="toc">
+  <div class="section-label">Зміст гайду</div>
+  <h2 class="section-title">Все, що потрібно <em>знати</em></h2>
+  <div class="toc-grid">
+    <a href="#s1" class="toc-item">
+      <div class="toc-num">— 01 —</div>
+      <div class="toc-name">Чіткий план: з чого почати</div>
+      <div class="toc-arrow">→</div>
+    </a>
+    <a href="#s2" class="toc-item">
+      <div class="toc-num">— 02 —</div>
+      <div class="toc-name">Розрахунок прайсу</div>
+      <div class="toc-arrow">→</div>
+    </a>
+    <a href="#s3" class="toc-item">
+      <div class="toc-num">— 03 —</div>
+      <div class="toc-name">Розподіл бюджету</div>
+      <div class="toc-arrow">→</div>
+    </a>
+    <a href="#s4" class="toc-item">
+      <div class="toc-num">— 04 —</div>
+      <div class="toc-name">Проблеми майстра та рішення</div>
+      <div class="toc-arrow">→</div>
+    </a>
+    <a href="#s5" class="toc-item">
+      <div class="toc-num">— 05 —</div>
+      <div class="toc-name">Як підіймати прайс</div>
+      <div class="toc-arrow">→</div>
+    </a>
+    <a href="#s6" class="toc-item">
+      <div class="toc-num">— 06 —</div>
+      <div class="toc-name">Екологічний продаж</div>
+      <div class="toc-arrow">→</div>
+    </a>
+    <a href="#s7" class="toc-item">
+      <div class="toc-num">— 07 —</div>
+      <div class="toc-name">Де брати клієнтів</div>
+      <div class="toc-arrow">→</div>
+    </a>
+    <a href="#s8" class="toc-item">
+      <div class="toc-num">— 08 —</div>
+      <div class="toc-name">Стабільно-продаючий блог</div>
+      <div class="toc-arrow">→</div>
+    </a>
+  </div>
+</section>
+
+<!-- SECTION 1 -->
+<section class="section alt" id="s1">
+  <div class="section-header">
+    <div class="section-label">Розділ 01</div>
+    <h2 class="section-title">Чіткий план: <em>з чого почати</em></h2>
+    <p class="section-intro">Без плану зірвешся або повернешся назад. Ось що потрібно зробити до виходу з салону.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">— 1.1 —</div>
+      <h3 class="card-title">Фіксація мети</h3>
+      <p class="card-body">Пропиши: <strong>суму доходу, графік (дні/години), формат</strong> (дім/студія/оренда). Це орієнтир для всіх рішень.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 1.2 —</div>
+      <h3 class="card-title">Аналіз поточної точки</h3>
+      <p class="card-body">Скільки клієнтів реально твої (йдуть на тебе, а не на салон), середній чек, дохід у салоні, найсильніші послуги. <em>Це покаже готовність до виходу.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 1.3 —</div>
+      <h3 class="card-title">Фінансова подушка</h3>
+      <p class="card-body">Мінімум <strong>1–2 місяці витрат</strong> (життя + робота). Дає спокій і можливість не хапатися за будь-якого клієнта.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 1.4 —</div>
+      <h3 class="card-title">Прорахунок нової моделі</h3>
+      <p class="card-body">Кількість клієнтів × середній чек = дохід. Порівняй із метою. <em>Приклад: 20 × 1000 = 20 000 грн.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 1.5 —</div>
+      <h3 class="card-title">Формат роботи</h3>
+      <p class="card-body">Виріши <strong>ДО виходу</strong>: дім (мінімум витрат) / оренда кабінету / коворкінг.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 1.6 —</div>
+      <h3 class="card-title">Тест паралельної роботи</h3>
+      <p class="card-body">Не звільняйся різко. Веди сторінку, бери клієнтів поза салоном (вечір/вихідні), тестуй ціни. <em>Безпечний перехід, а не стрибок.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 1.7 —</div>
+      <h3 class="card-title">Ціноутворення</h3>
+      <p class="card-body">У салоні ти часто <strong>занижена</strong>. До виходу: перерахуй собівартість, заклади прибуток, постав адекватну ціну.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 1.8 —</div>
+      <h3 class="card-title">Точка виходу</h3>
+      <p class="card-body">Йдеш, коли: <strong>30–50% завантаження поза салоном</strong> + подушка + розуміння формату. Не "втомилась — пішла", а <em>"у мене план"</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2 — THE COST TABLE STAR -->
+<section class="cost-section" id="s2">
+  <div class="section-header">
+    <div class="section-label">Розділ 02</div>
+    <h2 class="section-title">Розрахунок <em>прайсу</em></h2>
+    <p class="section-intro">Як зрозуміти, скільки насправді коштує одна твоя послуга — і чому твоя ціна не з повітря.</p>
+  </div>
+
+  <div class="cost-formula">
+    <div class="formula">ціна = собівартість <span>+</span> прибуток</div>
+  </div>
+
+  <div class="cost-table">
+    <div class="cost-table-header">
+      <div>№</div>
+      <div>Стаття витрат</div>
+      <div>Розрахунок</div>
+      <div>Пояснення</div>
+      <div style="text-align:right">На клієнта</div>
+    </div>
+
+    <div class="cost-row">
+      <div class="cost-num">2.1</div>
+      <div class="cost-name">Матеріали та розхідники</div>
+      <div><span class="cost-calc">300 ÷ 30 + 20</span></div>
+      <div class="cost-explain">Вартість матеріалів ділиш на кількість клієнтів. База 300 грн на 30 клієнтів = 10 грн. Плюс одноразові ~20 грн.</div>
+      <div class="cost-amount">~50<span>грн</span></div>
+    </div>
+
+    <div class="cost-row">
+      <div class="cost-num">2.2</div>
+      <div class="cost-name">Обладнання (амортизація)</div>
+      <div><span class="cost-calc">834 ÷ 50</span></div>
+      <div class="cost-explain">Лампа 3000/6 + машинка 4000/24 + крісло 6000/36 = 834/міс. Заздалегідь закладаєш гроші на оновлення.</div>
+      <div class="cost-amount">~17<span>грн</span></div>
+    </div>
+
+    <div class="cost-row">
+      <div class="cost-num">2.3</div>
+      <div class="cost-name">Обслуговування інструментів</div>
+      <div><span class="cost-calc">1000 ÷ 50</span></div>
+      <div class="cost-explain">Стерилізація 500 + фрези 300 + ремонт 200 = 1000 грн на місяць.</div>
+      <div class="cost-amount">20<span>грн</span></div>
+    </div>
+
+    <div class="cost-row">
+      <div class="cost-num">2.4</div>
+      <div class="cost-name">Навчання</div>
+      <div><span class="cost-calc">8000 ÷ 12 ÷ 50</span></div>
+      <div class="cost-explain">Курс 8000 на 12 місяців = 667 на місяць. Це теж частина собівартості — ти ростеш у ціні разом із досвідом.</div>
+      <div class="cost-amount">~13<span>грн</span></div>
+    </div>
+
+    <div class="cost-row">
+      <div class="cost-num">2.5</div>
+      <div class="cost-name">Оренда</div>
+      <div><span class="cost-calc">8000 ÷ 50</span></div>
+      <div class="cost-explain">Найбільша стаття. Чим менше клієнтів — тим дорожчий кожен. При 30 клієнтах це вже 267 грн.</div>
+      <div class="cost-amount">160<span>грн</span></div>
+    </div>
+
+    <div class="cost-row">
+      <div class="cost-num">2.6</div>
+      <div class="cost-name">Комунальні</div>
+      <div><span class="cost-calc">1600 ÷ 50</span></div>
+      <div class="cost-explain">Електрика 1000 + вода 300 + інтернет 300 = 1600 грн на місяць.</div>
+      <div class="cost-amount">32<span>грн</span></div>
+    </div>
+
+    <div class="cost-total">
+      <div class="cost-total-label">
+        <small>Разом собівартість</small>
+        одного клієнта
+      </div>
+      <div class="cost-total-amount">
+        292 грн
+        <span>при маржі 40% → 409 грн ціна</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cost-insight">
+    <div class="cost-insight-label">Ключовий висновок</div>
+    <div class="cost-insight-text">
+      Кількість клієнтів — <strong>головна змінна</strong>. При 20 клієнтах замість 50 собівартість зростає майже вдвічі. Дивись, як це працює:
+    </div>
+  </div>
+
+  <div class="cost-scenarios">
+    <div class="scenario warning">
+      <div class="clients">20</div>
+      <div class="clients-label">клієнтів/міс</div>
+      <div class="arrow">↓</div>
+      <div class="price">~580 грн</div>
+      <div class="price-label">собівартість на одного</div>
+    </div>
+    <div class="scenario">
+      <div class="clients">50</div>
+      <div class="clients-label">клієнтів/міс</div>
+      <div class="arrow">↓</div>
+      <div class="price">292 грн</div>
+      <div class="price-label">базовий розрахунок</div>
+    </div>
+    <div class="scenario">
+      <div class="clients">70</div>
+      <div class="clients-label">клієнтів/міс</div>
+      <div class="arrow">↓</div>
+      <div class="price">~210 грн</div>
+      <div class="price-label">вища маржа</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-label">Розділ 03</div>
+    <h2 class="section-title">Розподіл <em>бюджету</em></h2>
+    <p class="section-intro">Собівартість — не теорія, а основа для планування наступного місяця. Три прості кроки.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-marker">1</div>
+      <div class="timeline-content">
+        <h4>Зафіксувати факт місяця</h4>
+        <p>Приклад: 50 клієнтів, дохід 20 450, чистими 5850. Витрати: розхідники 2500 + комуналка 1600 + оренда 8000 + обслуговування 1000 + обладнання 850 + навчання 650 = <strong>14 600 грн</strong>.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker">2</div>
+      <div class="timeline-content">
+        <h4>Закласти суму на наступний місяць</h4>
+        <p>Ці витрати не зникнуть. Щоб працювати тих самих 50 клієнтів — потрібно закласти ті самі <strong>14 600 грн</strong>. Це не "якщо", це факт.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker">3</div>
+      <div class="timeline-content">
+        <h4>Подушка 10% з чистого</h4>
+        <p>Від чистого доходу одразу 10% (у нашому прикладі — 585 грн) у подушку. Правило: <em>відкладай собівартість від кожного клієнта одразу.</em></p>
+      </div>
+    </div>
+  </div>
+  <div class="pullquote">
+    <p>Завдання — щоб у наступному місяці <strong>було чим працювати</strong>.</p>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="section deep" id="s4">
+  <div class="section-header">
+    <div class="section-label">Розділ 04</div>
+    <h2 class="section-title">Проблеми майстра <em>та рішення</em></h2>
+    <p class="section-intro">9 пасток, в які потрапляє майже кожен — і конкретні виходи з кожної.</p>
+  </div>
+  <div class="problems">
+    <div class="problem">
+      <div class="problem-num">4.1</div>
+      <div class="problem-issue">
+        <h4>Неправильний розподіл часу</h4>
+        <p>Думаєш "не з клієнтом — відпочиваю". Контент створюєш, "коли настрій".</p>
+      </div>
+      <div class="problem-solution">
+        <h5>Рішення</h5>
+        <p>Вивести в розклад окремий час на <em>контент, адміністрування, відпочинок</em>. Контент — це робота, а не хобі.</p>
+      </div>
+    </div>
+    <div class="problem">
+      <div class="problem-num">4.2</div>
+      <div class="problem-issue">
+        <h4>Вигорання</h4>
+        <p>Береш без вихідних, бо "робота на себе".</p>
+      </div>
+      <div class="problem-solution">
+        <h5>Рішення</h5>
+        <p>З першого дня прописати графік із вихідними та <em>максимум клієнтів на день</em>. Робота на себе ≠ "завжди доступна".</p>
+      </div>
+    </div>
+    <div class="problem">
+      <div class="problem-num">4.3</div>
+      <div class="problem-issue">
+        <h4>Відсутність передоплати</h4>
+        <p>Боїшся відлякати — отримуєш зриви записів.</p>
+      </div>
+      <div class="problem-solution">
+        <h5>Рішення</h5>
+        <p>Передоплата = повага до твого часу. <em>Стандарт, а не опція.</em></p>
+      </div>
+    </div>
+    <div class="problem">
+      <div class="problem-num">4.4</div>
+      <div class="problem-issue">
+        <h4>Не інвестуєш у навчання</h4>
+        <p>"Я вже вмію". Через рік — ті самі техніки, ціни, аудиторія.</p>
+      </div>
+      <div class="problem-solution">
+        <h5>Рішення</h5>
+        <p>Закласти <em>% на навчання в бюджет щомісяця</em>. Не "якщо залишиться".</p>
+      </div>
+    </div>
+    <div class="problem">
+      <div class="problem-num">4.5</div>
+      <div class="problem-issue">
+        <h4>Найманське мислення</h4>
+        <p>Чекаєш, що клієнти прийдуть самі.</p>
+      </div>
+      <div class="problem-solution">
+        <h5>Рішення</h5>
+        <p>Підприємець <em>діє</em>. Без переходу в голові — бізнес не зростає.</p>
+      </div>
+    </div>
+    <div class="problem">
+      <div class="problem-num">4.6</div>
+      <div class="problem-issue">
+        <h4>Немає комунікаційних кордонів</h4>
+        <p>Відповідаєш вночі, "раптом образиться".</p>
+      </div>
+      <div class="problem-solution">
+        <h5>Рішення</h5>
+        <p>Прописати <em>години відповідей</em> і тримати їх. Кордони = повага до себе.</p>
+      </div>
+    </div>
+    <div class="problem">
+      <div class="problem-num">4.7</div>
+      <div class="problem-issue">
+        <h4>Страх підняти ціни</h4>
+        <p>Працюєш більше, заробляєш стільки ж.</p>
+      </div>
+      <div class="problem-solution">
+        <h5>Рішення</h5>
+        <p>Ціна = відображення твоєї цінності. Підвищення — <em>нормальний процес</em>. Кому важлива якість — залишаться.</p>
+      </div>
+    </div>
+    <div class="problem">
+      <div class="problem-num">4.8</div>
+      <div class="problem-issue">
+        <h4>Немає скрипту запису</h4>
+        <p>Клієнт спитав ціну — ти назвала — він зник.</p>
+      </div>
+      <div class="problem-solution">
+        <h5>Рішення</h5>
+        <p>Структурований скрипт + <em>повернення</em> через кілька годин: "Хотіла уточнити — зручно записатись на вівторок?"</p>
+      </div>
+    </div>
+    <div class="problem">
+      <div class="problem-num">4.9</div>
+      <div class="problem-issue">
+        <h4>Втрачаєш "загублених" клієнтів</h4>
+        <p>Хто не повернувся — не повернувся.</p>
+      </div>
+      <div class="problem-solution">
+        <h5>Рішення</h5>
+        <p>Раз на 1–2 місяці: "Давно вас не було 🙂 Можливо хочете оновитись?" <em>Це не продаж — турбота.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="script-box">
+    <ul>
+      <li><strong>Привітання</strong> + уточнення запиту</li>
+      <li><strong>Ціна</strong> + що входить</li>
+      <li><strong>Конкретні вікна:</strong> "Є вівторок 14:00 або четвер 16:00 — який зручніший?"</li>
+      <li><strong>Підтвердження</strong> + передоплата</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-label">Розділ 05</div>
+    <h2 class="section-title">Як підіймати прайс <em>і не втратити клієнтів</em></h2>
+    <p class="section-intro">Підвищення ціни — це питання комунікації, а не ціни як такої.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">— 5.1 —</div>
+      <h3 class="card-title">Попереджай заздалегідь</h3>
+      <p class="card-body">За <strong>2–4 тижні</strong>: "Хочу попередити — з наступного місяця піднімаю ціни. Для вас як для постійного клієнта ще раз буде стара ціна 🙂" <em>Людина відчуває себе особливою.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 5.2 —</div>
+      <h3 class="card-title">Привілей, а не вибачення</h3>
+      <p class="card-body"><strong>Слабко:</strong> "все подорожчало, мені складно..."<br><strong>Сильно:</strong> "Я розвиваюсь, навчаюсь, покращую сервіс — <em>і моя ціна відображає мій рівень.</em>"</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 5.3 —</div>
+      <h3 class="card-title">Маленькі жести</h3>
+      <p class="card-body">Подарунок при записі, пам'ятати деталі, написати після процедури "як результат?", привітати з ДН. <em>Клієнт, який відчуває себе важливим, не піде.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 5.4 —</div>
+      <h3 class="card-title">Показуй затребуваність</h3>
+      <p class="card-body">У сторіс: <strong>заповнений запис</strong> ("на цей тиждень місць немає"), відгуки, процес роботи, сертифікати. <em>У майстра з чергою не торгуються.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 5.5 —</div>
+      <h3 class="card-title">Нові клієнти — нова ціна</h3>
+      <p class="card-body"><strong>Без знижок на "перший раз"</strong>. Перший раз задає тон усіх відносин.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 5.6 —</div>
+      <h3 class="card-title">Плавний перехід</h3>
+      <p class="card-body">Місяць 1 — попередила, стара ціна. Місяць 2 — знову стара (знак поваги). Місяць 3 — нова. <em>Не для всіх — інакше втрачає цінність.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section class="section alt" id="s6">
+  <div class="section-header">
+    <div class="section-label">Розділ 06</div>
+    <h2 class="section-title">Екологічний <em>продаж</em></h2>
+    <p class="section-intro">Як продавати додаткові послуги, не "впарюючи" — а закриваючи реальні запити клієнта.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">— 6.1 —</div>
+      <h3 class="card-title">Слухай клієнта</h3>
+      <p class="card-body">"П'яточки болять" → "Можу зробити шліфування зараз, 10–15 хв." <em>Не нав'язуєш — вирішуєш її запит.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 6.2 —</div>
+      <h3 class="card-title">Бачиш — кажи</h3>
+      <p class="card-body">"Помітила, шкіра рук пересушена. Замовила класне масло — хочеш покажу?" <em>Не продаєш — ділишся.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 6.3 —</div>
+      <h3 class="card-title">Приклади інших клієнтів</h3>
+      <p class="card-body">"Вчора робила цей колір — тобі б пішло, хочеш покажу?" <em>Це натхнення, а не тиск.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 6.4 —</div>
+      <h3 class="card-title">Настрій і момент</h3>
+      <p class="card-body">"Така сонячна погода — блискіток би 🌞" / "Скоро НР — давай щось святкове?"</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 6.5 —</div>
+      <h3 class="card-title">Запропонувала — прийняла "ні"</h3>
+      <p class="card-body">Клієнт сказав "ні" — посміхнулась і далі. <strong>Без повторів.</strong> <em>Саме це робить продаж екологічним.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 6.6 —</div>
+      <h3 class="card-title">Продукти під реальні проблеми</h3>
+      <p class="card-body">Сухі руки → масло. Задирки → крем. Ламкі нігті → зміцнювач. <em>"Я сама користуюсь і рекомендую тільки перевірене."</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 6.7 —</div>
+      <h3 class="card-title">Ідеальний момент</h3>
+      <p class="card-body">Коли говорите про <strong>хороше</strong> — клієнт на позитивній ноті, легко пропонувати новинки.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 6.8 —</div>
+      <h3 class="card-title">Експертна думка</h3>
+      <p class="card-body">Пояснюєш <strong>навіщо це саме їй</strong> — допродаж стає необхідністю, а не "впарюванням".</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7 -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="section-label">Розділ 07</div>
+    <h2 class="section-title">Де брати <em>клієнтів</em></h2>
+    <p class="section-intro">Instagram — твій дім. Усе інше — канали залучення, які приводять людей у цей дім.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">— 7.1 —</div>
+      <h3 class="card-title">Instagram — головна сторінка</h3>
+      <p class="card-body">Усі клієнти з інших каналів (TikTok, Telegram, офлайн) <strong>осідають саме тут</strong>. Тут вони прогріваються і приймають рішення записатись.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 7.2 —</div>
+      <h3 class="card-title">TikTok (особистий бренд)</h3>
+      <p class="card-body">Сьогодні обирають <em>людину</em>, а не послугу. Відео 15–30 сек, чіпляючий початок, трендові звуки, до/після, реакції клієнток.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 7.3 —</div>
+      <h3 class="card-title">Telegram-канали для моделей</h3>
+      <p class="card-body">Швидко й недорого. У пості: <strong>твоє фото</strong> + 5 кращих робіт + слоган + місто/послуга/ціна. <em>Не тільки роботи — покажи себе як майстра.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 7.4 —</div>
+      <h3 class="card-title">Офлайн-видимість</h3>
+      <p class="card-body">Оголошення в під'їзді, QR-код на вікні (працює <strong>24/7</strong>), Google Maps, пакети з ніком, реклама в чатах ЖК, дзеркало з ніком на робочому місці.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 7.5 —</div>
+      <h3 class="card-title">Сарафанне радіо</h3>
+      <p class="card-body">Бонус за рекомендацію, прямо проси порадити, публікуй відгуки. <em>Проси відгук одразу після процедури — поки емоція свіжа.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 7.6 —</div>
+      <h3 class="card-title">Партнерства</h3>
+      <p class="card-body">Не з конкурентами. <strong>Майстри волосся, візажисти, косметологи, тренери.</strong> Спільні пропозиції, відмітки. <em>Готова довірлива аудиторія.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8 -->
+<section class="section deep" id="s8">
+  <div class="section-header">
+    <div class="section-label">Розділ 08</div>
+    <h2 class="section-title">Стабільно-продаючий <em>блог</em></h2>
+    <p class="section-intro">Не прямі продажі, а постійна присутність у житті підписника, яка перетворює його на клієнта.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">— 8.1 —</div>
+      <h3 class="card-title">Аватар і шапка</h3>
+      <p class="card-body"><strong>Аватар</strong> — твоє обличчя (фото робіт застаріли). <strong>Шапка</strong> — твоя відмінність у 3–4 рядки: час процедури, безпека, досвід, унікальність.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 8.2 —</div>
+      <h3 class="card-title">Щоденна присутність</h3>
+      <p class="card-body">Stories/Reels/фото <strong>щодня</strong>. Процес, атмосфера, до/після із зазначенням часу ("1 година 20 хв" — вона планує день). <em>Купують у людей.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 8.3 —</div>
+      <h3 class="card-title">Експертний контент</h3>
+      <p class="card-body">Reels із твоєю думкою, розвінчання міфів ("чому не можна шліфувати п'яти вдома"), пояснення навіщо професіонал. <em>Будує довіру.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 8.4 —</div>
+      <h3 class="card-title">Вірусний контент</h3>
+      <p class="card-body">Reels із потенціалом залетіти, тренди під нішу. <em>Це охоплення, а не основа.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 8.5 —</div>
+      <h3 class="card-title">Де брати ідеї</h3>
+      <p class="card-body">Лайкай у TikTok майстрів своєї ніші — алгоритм підкине схоже. Працюй зі ШІ. Аналізуй конкурентів. <em>Стеж за трендами.</em></p>
+    </div>
+    <div class="card">
+      <div class="card-num">— 8.6 —</div>
+      <h3 class="card-title">Highlights і закріплені</h3>
+      <p class="card-body"><strong>Highlights:</strong> безпека, прайс крупно, як дістатись, навчання. <strong>Закріплений пост "Про себе"</strong> — продає тебе як особистість.</p>
+    </div>
+  </div>
+  <div class="pullquote">
+    <p>Регулярність <strong>важливіша</strong> за ідеальність. Живе відео щодня сильніше за ідеальний пост раз на тиждень.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-script">з любов'ю до справи</div>
+  <h3>Твоя справа починається <em>з рішення</em></h3>
+  <div class="divider"></div>
+  <p>Цей гайд — не магічна паличка, а карта. Шлях все одно проходити тобі. Але тепер ти знаєш, з чого починати, що рахувати і куди дивитись.</p>
+  <div class="copy">— гайд для майстра краси, 2026 —</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  document.querySelectorAll('.card,.cost-row,.problem,.timeline-item,.scenario,.toc-item').forEach((el,i)=>{
+    el.classList.add('reveal');
+    el.style.transitionDelay = (i%6 * 0.05) + 's';
+  });
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
